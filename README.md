@@ -16,10 +16,11 @@ liquidation path, and total premium at risk stays near 1.5% of equity.
 
 - Deribit BTC/ETH USDC options expiring 29JAN27, near-ATM strike from
   the live index, quoted from Deribit's public ticker. Legs with a
-  spread over 5% of mid or |delta| outside 0.25-0.55 are skipped.
+  spread over 5% of mid or |delta| outside 0.25-0.58 are skipped.
 - Direction from the 24h index trend: calls up, puts down, a half-size
   straddle on a flat tape. Entries scale in hourly tranches of about
-  0.1% of equity per leg, capped at 0.45% premium per leg.
+  0.11% of equity per leg, capped at 0.45% premium per leg and 1.6%
+  across the book.
 - One US listed leg: a single SPY ATM call (15JAN27) bought inside a
   regular NYSE session, putting the window on the NYSE trading-day
   grid the scorer annualizes with.

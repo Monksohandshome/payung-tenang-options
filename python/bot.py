@@ -8,7 +8,8 @@ premium at risk near 1.5% of equity. One invocation = one pass (cron):
   * Deribit BTC/ETH USDC options expiring 29JAN27 (beyond the race),
     near-ATM strike chosen from the live index, quoted from Deribit's
     public ticker. A leg is skipped when its spread exceeds 5% of mid
-    or |delta| sits outside 0.25-0.55.
+    or |delta| sits outside 0.25-0.58. Position average cost is read
+    from the positions API's avg_cost field.
   * Direction per coin from the 24h index trend: calls on an uptrend,
     puts on a downtrend, a half-size straddle when flat. Entries scale
     in hourly tranches of ~0.1% of equity per leg, capped at 0.45% of
@@ -207,7 +208,7 @@ def main() -> int:
         if qty != 0:
             positions[str(p["symbol"])] = {
                 "qty": qty,
-                "avg": float(p.get("avg_entry_price") or p.get("entry_price") or 0),
+                "avg": float(p.get("avg_cost") or p.get("avg_entry_price") or 0),
                 "mark": float(p.get("mark_price") or 0),
             }
     log(f"positions: { {s: v['qty'] for s, v in positions.items()} }")
